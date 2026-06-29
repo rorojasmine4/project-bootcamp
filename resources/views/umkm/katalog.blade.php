@@ -113,7 +113,7 @@
   @empty
   <div class="col-12">
     <div class="card card-pad text-center py-5">
-      <div style="font-size:2.5rem;">🔍</div>
+      <div style="font-size:2.5rem;"><i class="bi bi-search"></i></div>
       <div class="fw-semibold mt-2">
         {{ request('favorit') ? 'Belum ada kain favorit' : 'Tidak ada kain yang cocok' }}
       </div>

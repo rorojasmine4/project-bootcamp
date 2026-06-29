@@ -20,7 +20,8 @@
 <script>
 function confirmLogout(formId) {
     Swal.fire({
-        title: 'Sampai jumpa! 👋',
+        title: '<i class="bi bi-hand-index me-1"></i>Sampai jumpa!',
+        html: true,
         text: 'Yakin ingin keluar dari ReKain?',
         icon: 'warning',
         showCancelButton: true,

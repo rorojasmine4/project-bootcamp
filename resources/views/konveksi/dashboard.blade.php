@@ -18,7 +18,7 @@
   <div style="position:absolute;right:-20px;top:-20px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.07);"></div>
   <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
     <div>
-      <h2 class="fw-semibold mb-1">Halo, {{ $konveksi->nama_perusahaan }} 👋</h2>
+      <h2 class="fw-semibold mb-1">Halo, {{ $konveksi->nama_perusahaan }} <i class="bi bi-hand-index ms-1"></i></h2>
       <p class="mb-3 opacity-75">Terima kasih telah membantu mengurangi limbah tekstil dan memberdayakan UMKM.</p>
       <a href="{{ route('konveksi.kain.create') }}" class="btn btn-light btn-sm text-dark fw-semibold"><i class="bi bi-plus-lg me-1"></i>Upload Sisa Kain</a>
     </div>
@@ -65,7 +65,7 @@
       </div>
       @empty
       <div class="text-center py-4">
-        <div style="font-size:2rem;">📦</div>
+        <div style="font-size:2rem;"><i class="bi bi-box-seam"></i></div>
         <div class="small text-muted mt-1">Belum ada limbah yang diunggah.</div>
         <a href="{{ route('konveksi.kain.create') }}" class="btn btn-outline-success btn-sm mt-2">Upload Sekarang</a>
       </div>
@@ -91,7 +91,7 @@
   {{-- Kontribusi Lingkungan --}}
   <div class="col-lg-7">
     <div class="card card-pad h-100">
-      <div class="section-head"><h3 class="h5 mb-0">Kontribusi Lingkungan Anda</h3><span class="badge text-bg-success">🌱 {{ $kpi['badge_utama'] }}</span></div>
+      <div class="section-head"><h3 class="h5 mb-0">Kontribusi Lingkungan Anda</h3><span class="badge text-bg-success"><i class="bi bi-flower1 me-1"></i>{{ $kpi['badge_utama'] }}</span></div>
       @php $circumference = 440; $offset = $circumference - ($circumference * $kpi['sustainability_score'] / 100); @endphp
       <div class="ring-wrap">
         <div class="ring">

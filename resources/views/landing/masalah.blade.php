@@ -11,7 +11,7 @@
 
     <div class="problem-grid">
       <div class="problem-col">
-        <h3>🏭 Limbah Tekstil</h3>
+        <h3><i class="bi bi-building me-2"></i>Limbah Tekstil</h3>
         <ul>
           <li>Kain tersisa dari proses produksi konveksi tidak terpakai secara optimal</li>
           <li>Menumpuk di gudang dan berisiko menjadi limbah jangka panjang</li>
@@ -21,7 +21,7 @@
       </div>
       <div class="problem-link"><span class="stitch-v"></span></div>
       <div class="problem-col b">
-        <h3>🧵 UMKM Kreatif</h3>
+        <h3><i class="bi bi-scissors me-2"></i>UMKM Kreatif</h3>
         <ul>
           <li>Sulit mendapatkan bahan baku kain dengan harga terjangkau dan kualitas layak</li>
           <li>Biaya produksi membengkak akibat ketergantungan pada bahan baku baru</li>
@@ -41,17 +41,17 @@
     <p class="lede">Industri tekstil Indonesia adalah salah satu kontributor limbah terbesar — sebagian besar sebenarnya masih layak pakai.</p>
     <div class="impact-grid">
       <div class="impact-card">
-        <div class="icon">📦</div>
+        <div class="icon"><i class="bi bi-box-seam"></i></div>
         <div class="stat-number">{{ $impact['total_kategori'] }}+</div>
         <div class="label">Kategori sisa kain yang sudah tercatat di ReKain</div>
       </div>
       <div class="impact-card">
-        <div class="icon">🏭</div>
+        <div class="icon"><i class="bi bi-building"></i></div>
         <div class="stat-number">{{ $impact['total_konveksi'] }}</div>
         <div class="label">Konveksi terverifikasi yang siap menyalurkan sisa produksi</div>
       </div>
       <div class="impact-card">
-        <div class="icon">🤝</div>
+        <div class="icon"><i class="bi bi-people"></i></div>
         <div class="stat-number">{{ $impact['total_umkm'] }}</div>
         <div class="label">UMKM terverifikasi yang menunggu pasokan bahan baku</div>
       </div>
@@ -66,7 +66,7 @@
     <h2>Perbandingan sebelum dan sesudah</h2>
     <div class="problem-grid">
       <div class="problem-col">
-        <h3>😕 Sebelum</h3>
+        <h3><i class="bi bi-emoji-frown me-2"></i>Sebelum</h3>
         <ul>
           <li>Konveksi membayar biaya pembuangan limbah kain</li>
           <li>UMKM membeli kain baru dengan harga penuh</li>
@@ -75,7 +75,7 @@
       </div>
       <div class="problem-link"><span class="stitch-v"></span></div>
       <div class="problem-col b">
-        <h3>🌱 Sesudah Bergabung dengan ReKain</h3>
+        <h3><i class="bi bi-flower1 me-2"></i>Sesudah Bergabung dengan ReKain</h3>
         <ul>
           <li>Konveksi mendapat Sustainability Score & badge atas kontribusinya</li>
           <li>UMKM mendapat bahan baku dengan biaya jauh lebih rendah</li>

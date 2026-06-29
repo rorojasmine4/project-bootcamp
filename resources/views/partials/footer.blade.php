@@ -24,7 +24,7 @@
     </div>
     <div class="footer-bottom">
       <span>© {{ date('Y') }} ReKain. Dari sisa, menjadi karya.</span>
-      <span>Dibuat untuk ekonomi sirkular Indonesia 🌱</span>
+      <span>Dibuat untuk ekonomi sirkular Indonesia <i class="bi bi-flower1 ms-1"></i></span>
     </div>
   </div>
 </footer>

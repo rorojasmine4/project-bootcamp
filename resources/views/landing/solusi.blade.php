@@ -40,7 +40,7 @@
     <h2>Apa yang didapat masing-masing peran?</h2>
     <div class="problem-grid">
       <div class="problem-col">
-        <h3>🏭 Untuk Konveksi</h3>
+        <h3><i class="bi bi-building me-2"></i>Untuk Konveksi</h3>
         <ul>
           <li>Sustainability Score & badge otomatis dari setiap kontribusi</li>
           <li>Notifikasi real-time setiap ada pengajuan kain masuk</li>
@@ -50,7 +50,7 @@
       </div>
       <div class="problem-link"><span class="stitch-v"></span></div>
       <div class="problem-col b">
-        <h3>🧵 Untuk UMKM</h3>
+        <h3><i class="bi bi-scissors me-2"></i>Untuk UMKM</h3>
         <ul>
           <li>Akses katalog kain dari banyak konveksi terverifikasi sekaligus</li>
           <li>Biaya bahan baku jauh lebih rendah dibanding kain baru</li>

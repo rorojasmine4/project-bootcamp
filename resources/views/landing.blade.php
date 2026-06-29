@@ -28,7 +28,7 @@
       <div class="swatch swatch-frayed" style="background:var(--forest);width:160px;height:160px;bottom:0;right:40px;transform:rotate(3deg);"></div>
       <div class="swatch" style="background:var(--paper);width:150px;height:108px;top:230px;right:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:rotate(-3deg);">
         <span class="mono" style="font-size:.7rem;color:var(--ink-soft);">Upload Sisa Kain</span>
-        <span style="font-size:1.4rem;">🧵</span>
+        <span style="font-size:1.4rem;"><i class="bi bi-scissors"></i></span>
       </div>
     </div>
   </div>
@@ -43,7 +43,7 @@
 
     <div class="problem-grid">
       <div class="problem-col">
-        <h3>🏭 Limbah Tekstil</h3>
+        <h3><i class="bi bi-building me-2"></i>Limbah Tekstil</h3>
         <ul>
           <li>Kain tersisa dari proses produksi konveksi tidak terpakai secara optimal</li>
           <li>Menumpuk di gudang dan berisiko menjadi limbah jangka panjang</li>
@@ -52,7 +52,7 @@
       </div>
       <div class="problem-link"><span class="stitch-v"></span></div>
       <div class="problem-col b">
-        <h3>🧵 UMKM Kreatif</h3>
+        <h3><i class="bi bi-scissors me-2"></i>UMKM Kreatif</h3>
         <ul>
           <li>Sulit mendapatkan bahan baku kain dengan harga terjangkau dan kualitas layak</li>
           <li>Biaya produksi membengkak akibat ketergantungan pada bahan baku baru</li>
@@ -103,22 +103,22 @@
 
     <div class="impact-grid">
       <div class="impact-card">
-        <div class="icon">♻️</div>
+        <div class="icon"><i class="bi bi-recycle"></i></div>
         <div class="stat-number">{{ number_format($impact['total_kain_kg']) }} Kg</div>
         <div class="label">Kain Tersalurkan</div>
       </div>
       <div class="impact-card">
-        <div class="icon">🤝</div>
+        <div class="icon"><i class="bi bi-people"></i></div>
         <div class="stat-number">{{ $impact['total_umkm'] }}</div>
         <div class="label">UMKM Terbantu</div>
       </div>
       <div class="impact-card">
-        <div class="icon">🏭</div>
+        <div class="icon"><i class="bi bi-building"></i></div>
         <div class="stat-number">{{ $impact['total_konveksi'] }}</div>
         <div class="label">Konveksi Aktif</div>
       </div>
       <div class="impact-card">
-        <div class="icon">🌱</div>
+        <div class="icon"><i class="bi bi-flower1"></i></div>
         <div class="stat-number">{{ $impact['utilisasi_persen'] }}%</div>
         <div class="label">Tingkat Pemanfaatan Kain</div>
       </div>

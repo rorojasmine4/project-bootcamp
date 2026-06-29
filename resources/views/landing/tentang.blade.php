@@ -17,7 +17,7 @@
   <div class="wrap">
     <div class="problem-grid">
       <div class="problem-col">
-        <h3>🏭 Konveksi</h3>
+        <h3><i class="bi bi-building me-2"></i>Konveksi</h3>
         <ul>
           <li>Sisa kain menumpuk di gudang tanpa penyaluran</li>
           <li>Berujung dibakar atau ditimbun — mencemari lingkungan</li>
@@ -26,7 +26,7 @@
       </div>
       <div class="problem-link"><span class="stitch-v"></span></div>
       <div class="problem-col b">
-        <h3>🧵 UMKM Kreatif</h3>
+        <h3><i class="bi bi-scissors me-2"></i>UMKM Kreatif</h3>
         <ul>
           <li>Bahan baku kain mahal, biaya produksi membengkak</li>
           <li>Tidak ada akses langsung ke konveksi yang kelebihan stok</li>
@@ -71,22 +71,22 @@
     <h2>Angka yang tumbuh setiap kain tersalurkan</h2>
     <div class="impact-grid">
       <div class="impact-card">
-        <div class="icon">♻️</div>
+        <div class="icon"><i class="bi bi-recycle"></i></div>
         <div class="stat-number">{{ number_format($impact['total_kain_kg']) }} Kg</div>
         <div class="label">Kain Tersalurkan</div>
       </div>
       <div class="impact-card">
-        <div class="icon">🤝</div>
+        <div class="icon"><i class="bi bi-people"></i></div>
         <div class="stat-number">{{ $impact['total_umkm'] }}</div>
         <div class="label">UMKM Terbantu</div>
       </div>
       <div class="impact-card">
-        <div class="icon">🏭</div>
+        <div class="icon"><i class="bi bi-building"></i></div>
         <div class="stat-number">{{ $impact['total_konveksi'] }}</div>
         <div class="label">Konveksi Aktif</div>
       </div>
       <div class="impact-card">
-        <div class="icon">🌱</div>
+        <div class="icon"><i class="bi bi-flower1"></i></div>
         <div class="stat-number">{{ $impact['utilisasi_persen'] ?? 0 }}%</div>
         <div class="label">Tingkat Pemanfaatan</div>
       </div>
@@ -102,7 +102,7 @@
     <div class="card card-pad mt-4" style="max-width:640px;">
       @forelse ($topKonveksi as $i => $k)
       <div class="leader-item">
-        <div class="leader-rank">{{ $i === 0 ? '🥇' : ($i === 1 ? '🥈' : ($i === 2 ? '🥉' : $i + 1)) }}</div>
+        <div class="leader-rank"><i class="bi {{ $i === 0 ? 'bi-trophy-fill' : ($i === 1 ? 'bi-award-fill' : ($i === 2 ? 'bi-star-fill' : 'bi-circle-fill')) }}"></i></div>
         <div class="flex-grow-1 leader-name">{{ $k->nama_perusahaan }}</div>
         <div class="leader-val">{{ number_format($k->impact_score) }} pts</div>
       </div>

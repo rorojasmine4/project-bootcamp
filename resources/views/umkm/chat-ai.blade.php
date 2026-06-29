@@ -4,23 +4,52 @@
 @section('page-sub', 'Tanya apa saja seputar tekstil, UMKM, dan pemanfaatan kain')
 @section('sidebar-links') @include('partials.sidebar-umkm') @endsection
 @section('sidebar-theme', 'sidebar-light')
+@section('sidebar-foot'){{ $umkm->nama_umkm ?? 'UMKM' }}@endsection
+@section('topbar-actions')
+    @if ($riwayat->count() > 0)
+    <button class="btn btn-outline-danger btn-sm" onclick="hapusRiwayat()">
+        <i class="bi bi-trash me-1"></i>Hapus Riwayat
+    </button>
+    @endif
+@endsection
 
 @section('content')
 <div class="card card-pad" style="max-width:800px;margin:0 auto;">
-    <div id="chatMessages" style="height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-bottom:8px;">
+    <div id="chatMessages" style="height:460px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:4px 0 8px;">
+
+        {{-- Pesan sambutan --}}
+        @if ($riwayat->count() === 0)
         <div class="d-flex gap-2 align-items-start">
-            <div style="width:32px;height:32px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <div style="width:34px;height:34px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                 <i class="bi bi-robot text-white small"></i>
             </div>
-            <div class="ai-bubble" style="background:var(--paper-2);border:1px solid var(--hairline);border-radius:12px;padding:12px 14px;max-width:85%;font-size:.92rem;line-height:1.6;">
+            <div class="ai-bubble">
                 Halo! Saya asisten AI ReKain. Saya siap membantu Anda seputar:<br>
-                🧵 Cara memanfaatkan berbagai jenis sisa kain<br>
-                💡 Ide produk dari kain yang tersedia<br>
-                📦 Tips mengajukan permintaan kain ke konveksi<br>
-                🌱 Informasi ekonomi sirkular tekstil<br><br>
+                <i class="bi bi-scissors me-1"></i> Cara memanfaatkan berbagai jenis sisa kain<br>
+                <i class="bi bi-lightbulb me-1"></i> Ide produk dari kain yang tersedia<br>
+                <i class="bi bi-box-seam me-1"></i> Tips mengajukan permintaan kain ke konveksi<br>
+                <i class="bi bi-flower1 me-1"></i> Informasi ekonomi sirkular tekstil<br><br>
                 Ada yang ingin Anda tanyakan?
             </div>
         </div>
+        @endif
+
+        {{-- Load riwayat dari database --}}
+        @foreach ($riwayat as $chat)
+        @if ($chat->role === 'user')
+        <div class="d-flex justify-content-end">
+            <div class="user-bubble">{{ $chat->content }}</div>
+        </div>
+        @else
+        <div class="d-flex gap-2 align-items-start">
+            <div style="width:34px;height:34px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="bi bi-robot text-white small"></i>
+            </div>
+            <div class="ai-bubble">{!! nl2br(e($chat->content)) !!}</div>
+        </div>
+        @endif
+        @endforeach
+
     </div>
 
     <div class="border-top pt-3 mt-2">
@@ -44,10 +73,16 @@
     max-width: 85%;
     font-size: .92rem;
     line-height: 1.6;
-    margin-left: auto;
 }
-.ai-bubble p { margin-bottom: 6px; }
-.ai-bubble p:last-child { margin-bottom: 0; }
+.ai-bubble {
+    background: var(--paper-2);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 12px 14px;
+    max-width: 85%;
+    font-size: .92rem;
+    line-height: 1.6;
+}
 .typing-dots span {
     display: inline-block;
     width: 6px; height: 6px;
@@ -62,12 +97,13 @@
 </style>
 
 <script>
-const chatBox = document.getElementById('chatMessages');
-const userInput = document.getElementById('userInput');
-const sendBtn = document.getElementById('sendBtn');
-const ANTHROPIC_KEY = ''; // Diisi dari environment atau config
+const chatBox    = document.getElementById('chatMessages');
+const userInput  = document.getElementById('userInput');
+const sendBtn    = document.getElementById('sendBtn');
+const csrfToken  = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
-const conversationHistory = [];
+// Scroll ke bawah saat halaman load
+chatBox.scrollTop = chatBox.scrollHeight;
 
 userInput.addEventListener('keydown', function(e) {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -78,20 +114,17 @@ userInput.addEventListener('keydown', function(e) {
 
 function appendMessage(content, role) {
     const wrap = document.createElement('div');
-    wrap.className = 'd-flex gap-2 align-items-start' + (role === 'user' ? ' justify-content-end' : '');
+    wrap.className = role === 'user' ? 'd-flex justify-content-end' : 'd-flex gap-2 align-items-start';
 
     if (role === 'assistant') {
         const avatar = document.createElement('div');
-        avatar.style.cssText = 'width:32px;height:32px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;flex-shrink:0;';
+        avatar.style.cssText = 'width:34px;height:34px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;flex-shrink:0;';
         avatar.innerHTML = '<i class="bi bi-robot text-white small"></i>';
         wrap.appendChild(avatar);
     }
 
     const bubble = document.createElement('div');
     bubble.className = role === 'user' ? 'user-bubble' : 'ai-bubble';
-    if (role === 'assistant') {
-        bubble.style.cssText = 'background:var(--paper-2);border:1px solid var(--hairline);border-radius:12px;padding:12px 14px;max-width:85%;font-size:.92rem;line-height:1.6;';
-    }
     bubble.innerHTML = content.replace(/\n/g, '<br>');
     wrap.appendChild(bubble);
     chatBox.appendChild(wrap);
@@ -104,10 +137,10 @@ function appendTyping() {
     wrap.className = 'd-flex gap-2 align-items-start';
     wrap.id = 'typingIndicator';
     const avatar = document.createElement('div');
-    avatar.style.cssText = 'width:32px;height:32px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;flex-shrink:0;';
+    avatar.style.cssText = 'width:34px;height:34px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;flex-shrink:0;';
     avatar.innerHTML = '<i class="bi bi-robot text-white small"></i>';
     const bubble = document.createElement('div');
-    bubble.style.cssText = 'background:var(--paper-2);border:1px solid var(--hairline);border-radius:12px;padding:12px 14px;';
+    bubble.className = 'ai-bubble';
     bubble.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
     wrap.appendChild(avatar);
     wrap.appendChild(bubble);
@@ -122,29 +155,36 @@ async function sendMessage() {
     userInput.value = '';
     sendBtn.disabled = true;
     appendMessage(text, 'user');
-    conversationHistory.push({ role: 'user', content: text });
     appendTyping();
 
     try {
-        const res = await fetch('/umkm/chat-ai/kirim', {
+        const res = await fetch('{{ route("umkm.chat-ai.kirim") }}', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                'X-CSRF-TOKEN': csrfToken,
             },
-            body: JSON.stringify({ messages: conversationHistory })
+            body: JSON.stringify({ pesan: text }),
         });
         const data = await res.json();
         document.getElementById('typingIndicator')?.remove();
-        const reply = data.reply || 'Maaf, terjadi kesalahan. Coba lagi.';
-        appendMessage(reply, 'assistant');
-        conversationHistory.push({ role: 'assistant', content: reply });
+        appendMessage(data.reply, 'assistant');
     } catch (e) {
         document.getElementById('typingIndicator')?.remove();
         appendMessage('Koneksi gagal. Periksa koneksi internet Anda.', 'assistant');
     }
+
     sendBtn.disabled = false;
     userInput.focus();
+}
+
+async function hapusRiwayat() {
+    if (!confirm('Hapus semua riwayat chat?')) return;
+    await fetch('{{ route("umkm.chat-ai.hapus") }}', {
+        method: 'DELETE',
+        headers: { 'X-CSRF-TOKEN': csrfToken },
+    });
+    location.reload();
 }
 </script>
 @endsection

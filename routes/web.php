@@ -101,6 +101,7 @@ Route::middleware(['auth', 'role:umkm'])->prefix('umkm')->name('umkm.')->group(f
     // Chat AI
     Route::get('/chat-ai',        [UmkmChatAiController::class, 'index'])->name('chat-ai');
     Route::post('/chat-ai/kirim', [UmkmChatAiController::class, 'kirim'])->name('chat-ai.kirim');
+    Route::delete('/chat-ai/hapus', [UmkmChatAiController::class, 'hapus'])->name('chat-ai.hapus');
 
     // Stories: route dipertahankan meski Impact Stories dihapus dari sidebar
     Route::get('/impact-stories',  [UmkmStoryController::class, 'index'])->name('stories.index');

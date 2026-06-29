@@ -15,7 +15,7 @@
 <div class="hero-dash p-4 rounded-4 mb-4 text-white" style="background:linear-gradient(135deg,var(--terracotta),#9a4b2e);position:relative;overflow:hidden;">
   <div style="position:absolute;right:-20px;top:-20px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08);"></div>
   <div style="position:absolute;right:40px;bottom:-30px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.06);"></div>
-  <h2 class="fw-semibold mb-1">Halo, {{ $umkm->nama_umkm }} 👋</h2>
+  <h2 class="fw-semibold mb-1">Halo, {{ $umkm->nama_umkm }}</h2>
   <p class="mb-3 opacity-75">Temukan bahan kain yang dapat membantu usaha Anda berkembang.</p>
   <div class="d-flex gap-2 flex-wrap">
     <a href="{{ route('umkm.katalog') }}" class="btn btn-light btn-sm text-dark fw-semibold"><i class="bi bi-search me-1"></i>Cari Kain</a>
@@ -131,7 +131,7 @@
         </div>
         @empty
         <div class="text-center py-4">
-          <div style="font-size:2rem;">📭</div>
+          <div style="font-size:2rem;"><i class="bi bi-inbox"></i></div>
           <div class="small text-muted mt-1">Belum ada pengajuan.</div>
           <a href="{{ route('umkm.katalog') }}" class="btn btn-outline-success btn-sm mt-2">Mulai Ajukan Kain</a>
         </div>

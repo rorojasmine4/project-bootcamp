@@ -3,7 +3,7 @@
 @section('page-title', 'Dashboard')
 @section('page-sub', 'Pantau pertumbuhan dampak ekosistem ReKain')
 @section('sidebar-links') @include('partials.sidebar-admin') @endsection
-@section('topbar-actions')<span class="badge text-bg-success">🌱 Periode: {{ $periode }}</span>@endsection
+@section('topbar-actions')<span class="badge text-bg-success"><i class="bi bi-flower1 me-1"></i>Periode: {{ $periode }}</span>@endsection
 
 @php
   $trendBadge = function ($value) {
@@ -20,7 +20,7 @@
 <div class="hero-dash p-4 rounded-4 mb-4 text-white" style="background:linear-gradient(135deg,var(--forest),var(--forest-dark));position:relative;overflow:hidden;">
   <div style="position:absolute;right:-20px;top:-20px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.07);"></div>
   <div style="position:absolute;right:50px;bottom:-40px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.05);"></div>
-  <h2 class="fw-semibold mb-1">Selamat datang, Admin 👋</h2>
+  <h2 class="fw-semibold mb-1">Selamat datang, Admin <i class="bi bi-hand-index ms-1"></i></h2>
   <p class="mb-3 opacity-75">Pantau dan kelola seluruh ekosistem ReKain dari sini.</p>
   <div class="d-flex gap-4 flex-wrap">
     <div><div class="fw-bold fs-5">{{ number_format($kpi['total_disalurkan_kg']) }} Kg</div><div class="small opacity-75">Total tersalurkan</div></div>

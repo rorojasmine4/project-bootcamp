@@ -11,22 +11,22 @@
 
     <div class="impact-grid">
       <div class="impact-card">
-        <div class="icon">♻️</div>
+        <div class="icon"><i class="bi bi-recycle"></i></div>
         <div class="stat-number">{{ number_format($impact['total_kain_kg']) }} Kg</div>
         <div class="label">Kain Tersalurkan</div>
       </div>
       <div class="impact-card">
-        <div class="icon">🤝</div>
+        <div class="icon"><i class="bi bi-people"></i></div>
         <div class="stat-number">{{ $impact['total_umkm'] }}</div>
         <div class="label">UMKM Terverifikasi</div>
       </div>
       <div class="impact-card">
-        <div class="icon">🏭</div>
+        <div class="icon"><i class="bi bi-building"></i></div>
         <div class="stat-number">{{ $impact['total_konveksi'] }}</div>
         <div class="label">Konveksi Terverifikasi</div>
       </div>
       <div class="impact-card">
-        <div class="icon">🌱</div>
+        <div class="icon"><i class="bi bi-flower1"></i></div>
         <div class="stat-number">{{ $impact['utilisasi_persen'] }}%</div>
         <div class="label">Tingkat Pemanfaatan Kain</div>
       </div>
@@ -65,7 +65,7 @@
     <div class="card card-pad mt-4" style="max-width:680px;">
       @forelse ($topKonveksi as $i => $k)
       <div class="leader-item">
-        <div class="leader-rank">{{ $i === 0 ? '🥇' : ($i === 1 ? '🥈' : ($i === 2 ? '🥉' : $i + 1)) }}</div>
+        <div class="leader-rank"><i class="bi {{ $i === 0 ? 'bi-trophy-fill' : ($i === 1 ? 'bi-award-fill' : ($i === 2 ? 'bi-star-fill' : 'bi-circle-fill')) }}"></i></div>
         <div class="flex-grow-1 leader-name">{{ $k->nama_perusahaan }}</div>
         <div class="leader-val">{{ number_format($k->impact_score) }} pts</div>
       </div>

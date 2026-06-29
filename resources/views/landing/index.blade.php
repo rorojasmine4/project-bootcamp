@@ -22,10 +22,10 @@
         </a>
       </div>
       <div class="hero-stats-card" style="flex-wrap:nowrap;gap:20px;">
-        <div class="hero-stat"><span class="hero-stat-ic">🌱</span><div><b>{{ number_format($impact['total_kain_kg']) }} Kg</b><small>Kain tersalurkan</small></div></div>
-        <div class="hero-stat"><span class="hero-stat-ic">👥</span><div><b>{{ $impact['total_umkm'] }}</b><small>UMKM terbantu</small></div></div>
-        <div class="hero-stat"><span class="hero-stat-ic">🏭</span><div><b>{{ $impact['total_konveksi'] }}</b><small>Konveksi aktif</small></div></div>
-        <div class="hero-stat"><span class="hero-stat-ic">🛍️</span><div><b>{{ $impact['produk_dihasilkan'] }}+</b><small>Produk dihasilkan</small></div></div>
+        <div class="hero-stat"><span class="hero-stat-ic"><i class="bi bi-flower1"></i></span><div><b>{{ number_format($impact['total_kain_kg']) }} Kg</b><small>Kain tersalurkan</small></div></div>
+        <div class="hero-stat"><span class="hero-stat-ic"><i class="bi bi-people"></i></span><div><b>{{ $impact['total_umkm'] }}</b><small>UMKM terbantu</small></div></div>
+        <div class="hero-stat"><span class="hero-stat-ic"><i class="bi bi-building"></i></span><div><b>{{ $impact['total_konveksi'] }}</b><small>Konveksi aktif</small></div></div>
+        <div class="hero-stat"><span class="hero-stat-ic"><i class="bi bi-bag-check"></i></span><div><b>{{ $impact['produk_dihasilkan'] }}+</b><small>Produk dihasilkan</small></div></div>
       </div>
       <svg class="hero-leaf" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
         <path d="M10 158 C8 120 14 80 36 50 C50 32 66 20 84 8" fill="none" stroke="#2E7D32" stroke-width="2.5" opacity=".55"/>
@@ -43,7 +43,7 @@
       <!-- Step 1: Sisa Kain -->
       <div style="display:flex;flex-direction:column;align-items:center;text-align:center;z-index:1;">
         <div class="illus-card" style="padding:12px;width:200px;box-sizing:border-box;">
-          <span class="illus-card-label" style="display:block;margin-bottom:8px;">🧵 Sisa Kain</span>
+          <span class="illus-card-label" style="display:block;margin-bottom:8px;"><i class="bi bi-scissors me-1"></i>Sisa Kain</span>
           <div style="width:100%;height:110px;border-radius:8px;overflow:hidden;border:1px solid var(--hairline);">
             <img src="{{ asset('images/hero-kain-mentah.jpg') }}" alt="Sisa kain konveksi" style="width:100%;height:100%;object-fit:cover;display:block;">
           </div>
@@ -76,7 +76,7 @@
       <!-- Step 3: Produk Bernilai -->
       <div style="display:flex;flex-direction:column;align-items:center;text-align:center;z-index:1;">
         <div class="illus-card" style="padding:12px;width:200px;box-sizing:border-box;">
-          <span class="illus-card-label" style="display:block;margin-bottom:8px;">🛍️ Menjadi Produk Bernilai</span>
+          <span class="illus-card-label" style="display:block;margin-bottom:8px;"><i class="bi bi-bag-check me-1"></i>Menjadi Produk Bernilai</span>
           <div style="width:100%;height:110px;border-radius:8px;overflow:hidden;border:1px solid var(--hairline);">
             <img src="{{ asset('images/hero-produk-jadi.jpg') }}" alt="Produk dari sisa kain" style="width:100%;height:100%;object-fit:cover;display:block;">
           </div>
@@ -97,7 +97,7 @@
       @forelse ($mitraTersedia ?? [] as $mitra)
       <div class="col-6 col-lg-3">
         <div class="card kpi-card text-center h-100" style="padding:20px 14px;">
-          <div style="width:52px;height:52px;border-radius:50%;background:var(--forest);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto 10px;">🏭</div>
+          <div style="width:52px;height:52px;border-radius:50%;background:var(--forest);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto 10px;"><i class="bi bi-building"></i></div>
           <div class="fw-semibold">{{ $mitra->nama_perusahaan }}</div>
           <div class="text-muted small">{{ $mitra->kota }}</div>
           <div class="mt-2"><span class="badge text-bg-success">{{ $mitra->kain_tersedia ?? 0 }} kain tersedia</span></div>
@@ -120,7 +120,7 @@
     <div class="card card-pad mt-3" style="max-width:680px;">
       @forelse ($peringkatKonveksi ?? [] as $i => $k)
       <div class="leader-item">
-        <div class="leader-rank">{{ $i === 0 ? '🥇' : ($i === 1 ? '🥈' : ($i === 2 ? '🥉' : $i + 1)) }}</div>
+        <div class="leader-rank"><i class="bi {{ $i === 0 ? 'bi-trophy-fill' : ($i === 1 ? 'bi-award-fill' : ($i === 2 ? 'bi-star-fill' : 'bi-circle-fill')) }}"></i></div>
         <div class="flex-grow-1">
           <div class="leader-name">{{ $k->nama_perusahaan }}</div>
           <div class="small text-muted">{{ $k->kota }}</div>
@@ -212,16 +212,16 @@
     <div class="row g-3 mt-2">
       @php
         $artikelStatis = [
-          ['icon'=>'🧵','judul'=>'5 Jenis Sisa Kain yang Paling Banyak Dimanfaatkan UMKM','ringkasan'=>'Denim, katun, sifon, rayon, dan jersey — ini jenis kain yang paling sering diajukan UMKM di platform ReKain.','waktu'=>'10 menit lalu'],
-          ['icon'=>'♻️','judul'=>'Cara Konveksi Menghitung Impact Score di ReKain','ringkasan'=>'Setiap kilogram kain yang disalurkan otomatis menambah Impact Score. Ini cara sistem menghitungnya.','waktu'=>'2 hari lalu'],
-          ['icon'=>'🌱','judul'=>'Dari Sisa Kain ke Tas Jinjing: Cerita UMKM di Bandung','ringkasan'=>'Bagaimana satu UMKM mengubah 12 Kg sisa denim dari konveksi menjadi lebih dari 80 tas jinjing siap jual.','waktu'=>'4 hari lalu'],
-          ['icon'=>'💡','judul'=>'Tips Menulis Pengajuan yang Mudah Disetujui Konveksi','ringkasan'=>'Penjelasan rencana penggunaan kain yang spesifik meningkatkan peluang persetujuan hingga 3x lebih tinggi.','waktu'=>'1 minggu lalu'],
+          ['icon'=>'<i class="bi bi-scissors"></i>','judul'=>'5 Jenis Sisa Kain yang Paling Banyak Dimanfaatkan UMKM','ringkasan'=>'Denim, katun, sifon, rayon, dan jersey — ini jenis kain yang paling sering diajukan UMKM di platform ReKain.','waktu'=>'10 menit lalu'],
+          ['icon'=>'<i class="bi bi-recycle"></i>','judul'=>'Cara Konveksi Menghitung Impact Score di ReKain','ringkasan'=>'Setiap kilogram kain yang disalurkan otomatis menambah Impact Score. Ini cara sistem menghitungnya.','waktu'=>'2 hari lalu'],
+          ['icon'=>'<i class="bi bi-flower1"></i>','judul'=>'Dari Sisa Kain ke Tas Jinjing: Cerita UMKM di Bandung','ringkasan'=>'Bagaimana satu UMKM mengubah 12 Kg sisa denim dari konveksi menjadi lebih dari 80 tas jinjing siap jual.','waktu'=>'4 hari lalu'],
+          ['icon'=>'<i class="bi bi-lightbulb"></i>','judul'=>'Tips Menulis Pengajuan yang Mudah Disetujui Konveksi','ringkasan'=>'Penjelasan rencana penggunaan kain yang spesifik meningkatkan peluang persetujuan hingga 3x lebih tinggi.','waktu'=>'1 minggu lalu'],
         ];
       @endphp
       @foreach ($artikelStatis as $artikel)
       <div class="col-md-6">
         <div class="card card-pad h-100 d-flex flex-row align-items-start gap-3" style="padding:16px 18px;">
-          <div style="font-size:2rem;flex-shrink:0;">{{ $artikel['icon'] }}</div>
+          <div style="font-size:2rem;flex-shrink:0;">{!! $artikel['icon'] !!}</div>
           <div>
             <div class="fw-semibold mb-1" style="font-size:.95rem;line-height:1.4;">{{ $artikel['judul'] }}</div>
             <div class="small text-muted mb-2">{{ $artikel['ringkasan'] }}</div>
